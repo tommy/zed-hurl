@@ -23,3 +23,30 @@ csrf_token: xpath "normalize-space(//meta[@name='_csrf_token']/@content)"
 POST https://acmecorp.net/login?user=toto&password=1234
 X-CSRF-TOKEN: {{csrf_token}}
 HTTP 302
+
+# Create a user with a JSON body and template variables:
+POST https://example.org/api/users
+Content-Type: application/json
+{
+  "name": "{{user_name}}",
+  "age": 42,
+  "tags": ["admin", "beta"]
+}
+HTTP 201
+[Captures]
+user_id: jsonpath "$.id"
+[Asserts]
+jsonpath "$.name" == "{{user_name}}"
+
+# Echo a multiline body:
+POST https://example.org/echo
+Content-Type: text/plain
+[Options]
+retry: 3
+insecure: true
+
+```
+line one
+line two
+```
+HTTP 200
