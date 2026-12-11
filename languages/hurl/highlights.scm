@@ -1,7 +1,14 @@
 ; highlights.scm
+;
+; Targets the Hurl 8 grammar (tree-sitter-hurl v1.8.0). Derived from the
+; upstream queries/highlights.scm, trimmed to captures Zed's themes define:
+; neovim-only @spell is dropped and @float is mapped to @number.
 
+"[Query]" @property
 "[QueryStringParams]" @property
+"[Form]" @property
 "[FormParams]" @property
+"[Multipart]" @property
 "[MultipartFormData]" @property
 "[Cookies]" @property
 "[Captures]" @property
@@ -9,7 +16,7 @@
 "[Options]" @property
 "[BasicAuth]" @property
 
-(comment) @comment @spell
+(comment) @comment
 
 (key_string) @property
 (json_key_string) @property
@@ -17,6 +24,8 @@
 (value_string) @string
 (quoted_string) @string
 (json_string) @string
+(filename) @string
+(filename_password) @string
 (file_value) @string.special
 (regex) @string.regex
 
@@ -26,8 +35,8 @@
 (key_string_escaped_char) @string.escape
 (value_string_escaped_char) @string.escape
 (oneline_string_escaped_char) @string.escape
-(multiline_string_escaped_char) @string.escape
 (filename_escaped_char) @string.escape
+(filename_password_escaped_char) @string.escape
 (json_string_escaped_char) @string.escape
 
 (method) @type.builtin
@@ -60,59 +69,35 @@
 "urlEncode" @function.builtin
 "urlDecode" @function.builtin
 "count" @function.builtin
+(function) @function.builtin
+(_ query_name: _ @function.builtin)
+(_ filter_key: _ @function.builtin)
 
-(filter) @attribute
-
+(filter _) @attribute
 (version) @string.special
 
 "null" @constant.builtin
-"cacert" @constant.builtin
-"compressed" @constant.builtin
-"location" @constant.builtin
-"insecure" @constant.builtin
-"path-as-is" @constant.builtin
-"proxy" @constant.builtin
-"max-redirs" @constant.builtin
-"retry" @constant.builtin
-"retry-interval" @constant.builtin
-"retry-max-count" @constant.builtin
-(variable_option "variable") @constant.builtin
-"verbose" @constant.builtin
-"very-verbose" @constant.builtin
+(option (_ option_key: _ @constant.builtin))
+(verbosity_option level: _ @constant.builtin)
+(certificate_attribute) @string.special
 
 (boolean) @boolean
+(json_boolean) @boolean
 
 (variable_name) @variable
 
-"not" @keyword.operator
-"equals" @keyword.operator
 "==" @operator
-"notEquals" @keyword.operator
 "!=" @operator
-"greaterThan" @keyword.operator
 ">" @operator
-"greaterThanOrEquals" @keyword.operator
 ">=" @operator
-"lessThan" @keyword.operator
 "<" @operator
-"lessThanOrEquals" @keyword.operator
 "<=" @operator
-"startsWith" @keyword.operator
-"endsWith" @keyword.operator
-"contains" @keyword.operator
-"matches" @keyword.operator
-"exists" @keyword.operator
-"includes" @keyword.operator
-"isInteger" @keyword.operator
-"isFloat" @keyword.operator
-"isBoolean" @keyword.operator
-"isString" @keyword.operator
-"isCollection" @keyword.operator
+(_ predicate_name: _ @keyword.operator)
 
 (integer) @number
-(float) @float
+(float) @number
 (status) @number
-(json_number) @float
+(json_number) @number
 
 ":" @punctuation.delimiter
 "," @punctuation.delimiter
@@ -121,9 +106,16 @@
 "]" @punctuation.bracket
 "{" @punctuation.bracket
 "}" @punctuation.bracket
+
 "{{" @punctuation.special
 "}}" @punctuation.special
 
 "base64," @string.special
 "file," @string.special
 "hex," @string.special
+
+"redact" @keyword
+
+(xml_comment) @comment
+(xml_attribute_value) @string
+(xml_cdata) @string
