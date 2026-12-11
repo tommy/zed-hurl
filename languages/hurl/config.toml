@@ -2,3 +2,8 @@ name = "Hurl"
 grammar = "hurl"
 path_suffixes = ["hurl"]
 line_comments = ["# "]
+brackets = [
+  { start = "{", end = "}", close = true, newline = true },
+  { start = "[", end = "]", close = true, newline = true },
+  { start = "\"", end = "\"", close = true, newline = false },
+]
